@@ -1,0 +1,56 @@
+import React from "react";
+import { Construction, Info, AlertTriangle, CheckCircle2 } from "lucide-react";
+
+const VARIANTS = {
+  warning: {
+    className:
+      "bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900/20 dark:text-yellow-400 dark:border-gray-800",
+    icon: AlertTriangle,
+  },
+  info: {
+    className:
+      "bg-cyan-50 text-cyan-700 border-cyan-100 dark:bg-cyan-900/20 dark:text-cyan-400 dark:border-gray-800",
+    icon: Info,
+  },
+  success: {
+    className:
+      "bg-green-50 text-green-700 border-green-100 dark:bg-green-900/20 dark:text-green-400 dark:border-gray-800",
+    icon: CheckCircle2,
+  },
+  construction: {
+    className:
+      "bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900/20 dark:text-yellow-400 dark:border-gray-800",
+    icon: Construction,
+  },
+};
+
+/**
+ * Reusable full-width banner.
+ *
+ * Usage:
+ *   <Banner message="Under construction" />
+ *   <Banner variant="info" message="New data added" />
+ *   <Banner message="Custom text" icon={null} />      // no icon
+ */
+const Banner = ({
+  message,
+  variant = "construction",
+  icon,
+  className = "",
+  children,
+}) => {
+  const config = VARIANTS[variant] ?? VARIANTS.construction;
+  const Icon = icon === null ? null : icon ?? config.icon;
+
+  return (
+    <div
+      role="status"
+      className={`w-full h-9 border-t flex items-center justify-center gap-2 px-4 text-xs sm:text-sm font-medium text-center ${config.className} ${className}`}
+    >
+      {Icon && <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />}
+      <span className="truncate">{children ?? message}</span>
+    </div>
+  );
+};
+
+export default Banner;
