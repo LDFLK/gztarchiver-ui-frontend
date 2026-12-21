@@ -4,22 +4,22 @@ import { Construction, Info, AlertTriangle, CheckCircle2 } from "lucide-react";
 const VARIANTS = {
   warning: {
     className:
-      "bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900/20 dark:text-yellow-400 dark:border-gray-800",
+      "bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-400/20 dark:text-yellow-300 dark:border-yellow-400/30",
     icon: AlertTriangle,
   },
   info: {
     className:
-      "bg-cyan-50 text-cyan-700 border-cyan-100 dark:bg-cyan-900/20 dark:text-cyan-400 dark:border-gray-800",
+      "bg-cyan-50 text-cyan-700 border-cyan-100 dark:bg-cyan-400/20 dark:text-cyan-300 dark:border-cyan-400/30",
     icon: Info,
   },
   success: {
     className:
-      "bg-green-50 text-green-700 border-green-100 dark:bg-green-900/20 dark:text-green-400 dark:border-gray-800",
+      "bg-green-50 text-green-700 border-green-100 dark:bg-green-400/20 dark:text-green-300 dark:border-green-400/30",
     icon: CheckCircle2,
   },
   construction: {
     className:
-      "bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900/20 dark:text-yellow-400 dark:border-gray-800",
+      "bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-400/20 dark:text-yellow-300 dark:border-yellow-400/30",
     icon: Construction,
   },
 };

@@ -5,8 +5,8 @@ import SearchResults from "../components/searchResults";
 import TracePane from "../components/tracePane";
 import Banner from "../components/Banner";
 
-// Site-wide banner, set at deploy time in public/config.js (window.configs.bannerMessage).
-// Empty or missing → no banner. No rebuild needed to change it.
+// Site-wide banner, set at deploy time in public/config.js
+// Empty or missing - no banner.
 const BANNER_MESSAGE =
   typeof window.configs?.bannerMessage === "string"
     ? window.configs.bannerMessage.trim()
