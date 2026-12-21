@@ -749,6 +749,9 @@ const Home = () => {
         >
           {/* Header Section */}
           <header className={`fixed top-0 left-0 right-0 z-1000 dark:border-b border-b dark:border-gray-800 dark:bg-gray-950 bg-white/95 backdrop-blur-sm transition-all duration-700 ease-out ${selectedDocumentId ? "pointer-events-auto" : ""}`}>
+            {SHOW_BANNER && (
+              <Banner message="This site is under maintenance" />
+            )}
             <div className="max-w-7xl mx-auto px-4 py-2 sm:px-6 lg:px-8">
               <div className="flex items-center justify-between h-16">
                 {/* Logo */}
@@ -787,9 +790,6 @@ const Home = () => {
                 </div>
               </div>
             </div>
-            {SHOW_BANNER && (
-              <Banner message="This site is under construction" />
-            )}
           </header>
 
           {/* Mobile Stats Drawer - Slides down from header */}

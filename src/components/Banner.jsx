@@ -45,9 +45,9 @@ const Banner = ({
   return (
     <div
       role="status"
-      className={`w-full h-9 border-t flex items-center justify-center gap-2 px-4 text-xs sm:text-sm font-medium text-center ${config.className} ${className}`}
+      className={`w-full h-9 border-b animate-in slide-in-from-top fade-in duration-600 motion-reduce:animate-none flex items-center justify-center gap-2 px-4 text-sm sm:text-base font-medium text-center ${config.className} ${className}`}
     >
-      {Icon && <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />}
+      {Icon && <Icon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" aria-hidden="true" />}
       <span className="truncate">{children ?? message}</span>
     </div>
   );
