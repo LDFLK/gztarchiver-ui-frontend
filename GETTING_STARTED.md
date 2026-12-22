@@ -27,7 +27,8 @@ Create a `config.js` file in the `public` directory
 window.configs = {
   apiUrl: '<ARCHIVES_BACKEND_URL>',
   baseUrlForDocumentAccess: '<BASE-URL-FOR-DOCUMENT-ACCESS>',
-  gaMeasurementId: "<GA_MEASUREMENT_ID>"
+  gaMeasurementId: "<GA_MEASUREMENT_ID>",
+  bannerMessage: "" // optional, e.g. "Maintenance in progress." Leave empty to hide the banner.
 };
 
 ```

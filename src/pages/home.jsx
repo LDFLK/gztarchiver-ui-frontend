@@ -3,6 +3,15 @@ import { useSearchParams } from "react-router-dom";
 import { useDashboardStats } from "../hooks/useDashboardQuery";
 import SearchResults from "../components/searchResults";
 import TracePane from "../components/tracePane";
+import Banner from "../components/Banner";
+
+// Site-wide banner, set at deploy time in public/config.js
+// Empty or missing - no banner.
+const BANNER_MESSAGE =
+  typeof window.configs?.bannerMessage === "string"
+    ? window.configs.bannerMessage.trim()
+    : "";
+const SHOW_BANNER = BANNER_MESSAGE.length > 0;
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -745,6 +754,9 @@ const Home = () => {
         >
           {/* Header Section */}
           <header className={`fixed top-0 left-0 right-0 z-1000 dark:border-b border-b dark:border-gray-800 dark:bg-gray-950 bg-white/95 backdrop-blur-sm transition-all duration-700 ease-out ${selectedDocumentId ? "pointer-events-auto" : ""}`}>
+            {SHOW_BANNER && (
+              <Banner message={BANNER_MESSAGE} />
+            )}
             <div className="max-w-7xl mx-auto px-4 py-2 sm:px-6 lg:px-8">
               <div className="flex items-center justify-between h-16">
                 {/* Logo */}
@@ -787,7 +799,7 @@ const Home = () => {
 
           {/* Mobile Stats Drawer - Slides down from header */}
           {showMobileStats && (
-            <div className={`mobile-stats-drawer fixed top-20 left-0 right-0 z-[999] md:hidden bg-white/95 dark:bg-gray-950/95 backdrop-blur-sm border-b dark:border-gray-800 border-gray-300 shadow-lg animate-slideDown ${selectedDocumentId ? "pointer-events-auto" : ""}`}>
+            <div className={`mobile-stats-drawer fixed ${SHOW_BANNER ? "top-[116px]" : "top-20"} left-0 right-0 z-[999] md:hidden bg-white/95 dark:bg-gray-950/95 backdrop-blur-sm border-b dark:border-gray-800 border-gray-300 shadow-lg animate-slideDown ${selectedDocumentId ? "pointer-events-auto" : ""}`}>
               <div className="max-w-7xl mx-auto px-4 py-5">
                 <StatsDisplay isMobile={true} />
               </div>
@@ -795,7 +807,7 @@ const Home = () => {
           )}
 
           {/* Main Content */}
-          <main className={`flex-1 relative z-10 transition-all duration-700 ease-out ${showMobileStats ? 'pt-[9rem]' : 'pt-16'} ${currentUrlQuery ? "flex items-start justify-start" : "flex items-center justify-center"
+          <main className={`flex-1 relative z-10 transition-all duration-700 ease-out ${showMobileStats ? (SHOW_BANNER ? 'pt-[calc(9rem+36px)]' : 'pt-[9rem]') : (SHOW_BANNER ? 'pt-[100px]' : 'pt-16')} ${currentUrlQuery ? "flex items-start justify-start" : "flex items-center justify-center"
             } ${selectedDocumentId ? "pointer-events-auto" : ""}`}>
             <div className={`transition-all duration-700 ease-out ${selectedDocumentId ? "w-full" : "w-full max-w-7xl mx-auto"
               } px-4 sm:px-6 lg:px-8 py-8`}>
